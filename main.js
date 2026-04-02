@@ -94,6 +94,36 @@ function previousAnimation(){
     }
 }
 
+function drawBackground(){
+    let gradient = context.createLinearGradient(0, 0, 0, canvas.height);
+    gradient.addColorStop(0, '#7ddcff');
+    gradient.addColorStop(0.6, '#54b9f7');
+    gradient.addColorStop(0.75, '#2f9f3c');
+    gradient.addColorStop(1, '#1f7b2f');
+
+    context.fillStyle = gradient;
+    context.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Sol
+    context.beginPath();
+    context.arc(520, 60, 30, 0, Math.PI * 2);
+    context.fillStyle = '#ffe65f';
+    context.fill();
+
+    // Colinas
+    context.fillStyle = '#69a25b';
+    context.beginPath();
+    context.arc(150, 360, 200, Math.PI, Math.PI * 2);
+    context.fill();
+    context.beginPath();
+    context.arc(380, 360, 220, Math.PI, Math.PI * 2);
+    context.fill();
+
+    // Gramado
+    context.fillStyle = '#2e7833';
+    context.fillRect(0, canvas.height - 60, canvas.width, 60);
+}
+
 function step(){
     counter++;
     if (counter < 8){
@@ -103,6 +133,7 @@ function step(){
 
     counter = 0;
     context.clearRect(0, 0, canvas.width, canvas.height);
+    drawBackground();
     drawFrame(images[indexImage], currentDirection, 0, 0);
 
     indexImage++;
